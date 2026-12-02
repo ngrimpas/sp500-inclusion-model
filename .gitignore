@@ -1,0 +1,27 @@
+# Virtual environment (recreate with: pip install -r requirements.txt)
+.venv/
+venv/
+
+# Python bytecode and test cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local cache of downloaded prices (re-created on each successful run).
+# NOTE: fallback_data/ is deliberately NOT ignored - it ships with the project.
+cache/
+
+# Secrets - never commit (the project does not use any, this is a safety net)
+.env
+.env.*
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Editor / OS clutter
+.vscode/
+.idea/
+.claude/
+Thumbs.db
+.DS_Store
+desktop.ini

@@ -1,0 +1,15 @@
+{
+  "file": "tsla_gspc_prices_2020-11-02_to_2022-01-28.csv",
+  "source": "Yahoo Finance via yfinance 1.8.0, yf.download(['TSLA','^GSPC'], start='2020-11-01', end='2022-01-31', auto_adjust=True)",
+  "price_type": "Daily closing prices adjusted for splits and dividends (auto_adjust=True)",
+  "downloaded_at": "2026-12-01 21:54:28 Eastern Standard Time",
+  "first_date": "2020-11-02",
+  "last_date": "2022-01-28",
+  "trading_days": 313,
+  "columns": [
+    "TSLA",
+    "^GSPC"
+  ],
+  "sha256": "5f616f36d3d04b80baf81bd9f467e170f4bdd4e7f400ffefcd059c9a358fa968",
+  "note": "Unmodified copy of a real download. Used only when the live download fails and no newer local cache exists."
+}

@@ -1,0 +1,54 @@
+Section,Metric,Value,Unit,Data type,Source
+Inputs,Base index level,7554.29,index points,MANUAL,"Assignment value, cited as Damodaran snapshot (source date 2026-06-15; not independently verified by this model)"
+Inputs,Aggregate float-adjusted market cap,63498.44,$B,MANUAL,"Assignment value, cited as Damodaran snapshot (source date 2026-06-15; not independently verified by this model)"
+Inputs,2025 aggregate dividends,664.9,$B,MANUAL,Instructor-provided assignment value (source date not provided; not independently verified)
+Inputs,Assumed trailing P/E,24.0,x,MANUAL,Instructor-provided assignment value (source date not provided; not independently verified)
+Inputs,SpaceX valuation USED in model,1867.396284416,$B,LIVE,"Yahoo Finance via yfinance, ticker SPCX (Space Exploration Technologies Corp.) @ 2026-12-01 22:15:47 Eastern Standard Time"
+Inputs,"SpaceX fallback (assignment, used if live fails)",1870.0,$B,MANUAL,Instructor-provided assignment value (source date not provided; not independently verified)
+Inputs,OpenAI valuation,852.0,$B,MANUAL,Instructor-provided assignment value (source date not provided; not independently verified)
+Inputs,Anthropic valuation,965.0,$B,MANUAL,Instructor-provided assignment value (source date not provided; not independently verified)
+Inputs,Free float: SpaceX,1.0,fraction,MANUAL,Instructor-provided assignment value (source date not provided; not independently verified)
+Inputs,Free float: OpenAI,1.0,fraction,MANUAL,Instructor-provided assignment value (source date not provided; not independently verified)
+Inputs,Free float: Anthropic,1.0,fraction,MANUAL,Instructor-provided assignment value (source date not provided; not independently verified)
+Inputs,Net income: SpaceX,0.0,$B,MANUAL,Instructor-provided assignment value (source date not provided; not independently verified)
+Inputs,Net income: OpenAI,-15.0,$B,MANUAL,Instructor-provided assignment value (source date not provided; not independently verified)
+Inputs,Net income: Anthropic,-8.0,$B,MANUAL,Instructor-provided assignment value (source date not provided; not independently verified)
+Inputs,Number of companies removed,3.0,count,MANUAL,Instructor-provided assignment value (source date not provided; not independently verified)
+Inputs,Market cap of each removed company,1.0,$B,MANUAL,Instructor-provided assignment value (source date not provided; not independently verified)
+Display only,Current S&P 500 level (not used in model),7404.2001953125,index points,LIVE,"Yahoo Finance via yfinance, ticker ^GSPC @ 2026-12-01 22:15:47 Eastern Standard Time"
+Mechanics,Index units (before),0.11896811953175541,points per $B,CALCULATED,Calculated: base level / aggregate cap
+Mechanics,Index dividend,79.10190267666417,index points,CALCULATED,Calculated: 2025 dividends x index units
+Mechanics,Dividend yield,0.010471123385078435,fraction,CALCULATED,Calculated: index dividend / base level
+Mechanics,Float-adjusted cap added: SpaceX,1867.396284416,$B,CALCULATED,Calculated: valuation x free float
+Mechanics,Float-adjusted cap added: OpenAI,852.0,$B,CALCULATED,Calculated: valuation x free float
+Mechanics,Float-adjusted cap added: Anthropic,965.0,$B,CALCULATED,Calculated: valuation x free float
+Mechanics,Total capitalization added,3684.396284416,$B,CALCULATED,Calculated: sum of float caps
+Mechanics,Capitalization removed,3.0,$B,CALCULATED,Calculated: number removed x cap each
+Mechanics,New aggregate market cap,67179.836284416,$B,CALCULATED,Calculated: original + added - removed
+Mechanics,New index units,0.1124487706105411,points per $B,CALCULATED,Calculated: base level / new aggregate cap
+Mechanics,Index level before swap,7554.29,index points,CALCULATED,Calculated: old units x old cap
+Mechanics,Index level after swap,7554.29,index points,CALCULATED,Calculated: new units x new cap
+Mechanics,Index weight: SpaceX,0.027796975814440742,fraction,CALCULATED,Calculated: float cap / new aggregate cap
+Mechanics,Index weight: OpenAI,0.012682376842851017,fraction,CALCULATED,Calculated: float cap / new aggregate cap
+Mechanics,Index weight: Anthropic,0.014364429170600037,fraction,CALCULATED,Calculated: float cap / new aggregate cap
+Mechanics,Combined weight (3 companies),0.0548437818278918,fraction,CALCULATED,Calculated: sum of weights
+Mechanics,Base earnings,2645.7683333333334,$B,CALCULATED,Calculated: aggregate cap / assumed P/E
+Mechanics,Net income added (3 companies),-23.0,$B,CALCULATED,Calculated: sum of net incomes
+Mechanics,New earnings,2622.7683333333334,$B,CALCULATED,Calculated: base earnings + net incomes
+Mechanics,Original index P/E,24.0,x,CALCULATED,Calculated: aggregate cap / base earnings
+Mechanics,New index P/E,25.614094630704834,x,CALCULATED,Calculated: new aggregate cap / new earnings
+Event study,"TSLA cumulative return, Inclusion (2020-12-21)",0.5924428218855211,fraction,HISTORICAL,"Calculated from Yahoo Finance via yfinance, TSLA and ^GSPC daily adjusted closes (auto_adjust=True) @ 2026-12-01 22:15:47 Eastern Standard Time"
+Event study,"S&P 500 cumulative return, Inclusion (2020-12-21)",0.018751502357021943,fraction,HISTORICAL,"Calculated from Yahoo Finance via yfinance, TSLA and ^GSPC daily adjusted closes (auto_adjust=True) @ 2026-12-01 22:15:47 Eastern Standard Time"
+Event study,"Abnormal return, Inclusion (2020-12-21)",0.5736913195284992,fraction,HISTORICAL,"Calculated from Yahoo Finance via yfinance, TSLA and ^GSPC daily adjusted closes (auto_adjust=True) @ 2026-12-01 22:15:47 Eastern Standard Time"
+Event study,"TSLA cumulative return, +1 month (2021-01-21)",1.0705971668434127,fraction,HISTORICAL,"Calculated from Yahoo Finance via yfinance, TSLA and ^GSPC daily adjusted closes (auto_adjust=True) @ 2026-12-01 22:15:47 Eastern Standard Time"
+Event study,"S&P 500 cumulative return, +1 month (2021-01-21)",0.06235615488956747,fraction,HISTORICAL,"Calculated from Yahoo Finance via yfinance, TSLA and ^GSPC daily adjusted closes (auto_adjust=True) @ 2026-12-01 22:15:47 Eastern Standard Time"
+Event study,"Abnormal return, +1 month (2021-01-21)",1.0082410119538452,fraction,HISTORICAL,"Calculated from Yahoo Finance via yfinance, TSLA and ^GSPC daily adjusted closes (auto_adjust=True) @ 2026-12-01 22:15:47 Eastern Standard Time"
+Event study,"TSLA cumulative return, +3 months (2021-03-22)",0.6417946794913931,fraction,HISTORICAL,"Calculated from Yahoo Finance via yfinance, TSLA and ^GSPC daily adjusted closes (auto_adjust=True) @ 2026-12-01 22:15:47 Eastern Standard Time"
+Event study,"S&P 500 cumulative return, +3 months (2021-03-22)",0.08648689473481208,fraction,HISTORICAL,"Calculated from Yahoo Finance via yfinance, TSLA and ^GSPC daily adjusted closes (auto_adjust=True) @ 2026-12-01 22:15:47 Eastern Standard Time"
+Event study,"Abnormal return, +3 months (2021-03-22)",0.555307784756581,fraction,HISTORICAL,"Calculated from Yahoo Finance via yfinance, TSLA and ^GSPC daily adjusted closes (auto_adjust=True) @ 2026-12-01 22:15:47 Eastern Standard Time"
+Event study,"TSLA cumulative return, +6 months (2021-06-21)",0.5213065552781411,fraction,HISTORICAL,"Calculated from Yahoo Finance via yfinance, TSLA and ^GSPC daily adjusted closes (auto_adjust=True) @ 2026-12-01 22:15:47 Eastern Standard Time"
+Event study,"S&P 500 cumulative return, +6 months (2021-06-21)",0.1648455962352271,fraction,HISTORICAL,"Calculated from Yahoo Finance via yfinance, TSLA and ^GSPC daily adjusted closes (auto_adjust=True) @ 2026-12-01 22:15:47 Eastern Standard Time"
+Event study,"Abnormal return, +6 months (2021-06-21)",0.35646095904291397,fraction,HISTORICAL,"Calculated from Yahoo Finance via yfinance, TSLA and ^GSPC daily adjusted closes (auto_adjust=True) @ 2026-12-01 22:15:47 Eastern Standard Time"
+Event study,"TSLA cumulative return, +12 months (2021-12-21)",1.2998112589964936,fraction,HISTORICAL,"Calculated from Yahoo Finance via yfinance, TSLA and ^GSPC daily adjusted closes (auto_adjust=True) @ 2026-12-01 22:15:47 Eastern Standard Time"
+Event study,"S&P 500 cumulative return, +12 months (2021-12-21)",0.28187081927403157,fraction,HISTORICAL,"Calculated from Yahoo Finance via yfinance, TSLA and ^GSPC daily adjusted closes (auto_adjust=True) @ 2026-12-01 22:15:47 Eastern Standard Time"
+Event study,"Abnormal return, +12 months (2021-12-21)",1.017940439722462,fraction,HISTORICAL,"Calculated from Yahoo Finance via yfinance, TSLA and ^GSPC daily adjusted closes (auto_adjust=True) @ 2026-12-01 22:15:47 Eastern Standard Time"

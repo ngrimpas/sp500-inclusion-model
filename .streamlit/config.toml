@@ -1,0 +1,11 @@
+# Streamlit settings for the dashboard (light, clean, professional look)
+[theme]
+base = "light"
+primaryColor = "#257de0"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f6f7f9"
+textColor = "#191919"
+
+[browser]
+# Don't send usage statistics to Streamlit
+gatherUsageStats = false

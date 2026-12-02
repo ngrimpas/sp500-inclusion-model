@@ -1,0 +1,7 @@
+# Store the bundled historical price data EXACTLY as downloaded (no line-ending
+# conversion). Its SHA-256 fingerprint is checked by data.py, so even a
+# CRLF -> LF change would make the fallback file be rejected.
+fallback_data/** -text
+
+# Images are binary
+*.png binary

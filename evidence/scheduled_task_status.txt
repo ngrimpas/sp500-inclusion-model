@@ -1,0 +1,31 @@
+Scheduled task status record
+Generated: 2026-12-01 22:19:19 (Eastern Standard Time)
+Source: Get-ScheduledTask / Get-ScheduledTaskInfo (Windows Task Scheduler). Windows account name omitted.
+
+Task name:           SP500 Inclusion Model - Daily
+State:               Ready
+Action:              .venv\Scripts\pythonw.exe scheduled_run.py   (working directory: project folder)
+Trigger:             Daily at 6:00 PM local time; computer time zone: (UTC-05:00) Eastern Time (US & Canada)
+Runs as:             Current user, only when signed in (LogonType Interactive, RunLevel Limited)
+StartWhenAvailable:  True   (catch-up run after a missed 6 PM)
+WakeToRun:           False
+Battery allowed:     True
+Time limit:          PT30M
+
+Last run time:       12/01/2026 22:18:44   (manual test via Start-ScheduledTask)
+Last run result:     0x0   (0x0 = success)
+Next run time:       12/02/2026 18:00:00
+Latest log:          logs\run_20261201_221844.log
+
+Latest log header:
+S&P 500 Inclusion Model - scheduled run
+Started:   2026-12-01 22:18:44 Eastern Standard Time
+Finished:  2026-12-01 22:18:46 Eastern Standard Time  (2.6 s)
+Command:   .venv\Scripts\python.exe main.py
+Directory: <project folder>
+Exit code: 0   Tie-outs passed: 3 of 3   Status: SUCCESS
+
+Tie-out lines from that log:
+  TIE  Index units                          0.118968 vs target 0.119 +/- 0.001
+  TIE  Index dividend                       79.1019 vs target 79.12 +/- 0.1
+  TIE  Index level unchanged at inclusion   before 7554.29 = after 7554.29

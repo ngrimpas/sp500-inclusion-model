@@ -1,0 +1,12 @@
+# Core model
+yfinance==1.8.0
+pandas==3.1.2
+matplotlib==3.11.2
+numpy==2.5.5
+
+# Dashboard (altair is installed with streamlit; pinned for reproducible charts)
+streamlit==1.68.0
+altair==6.3.0
+
+# Automated tests (python -m pytest)
+pytest==9.2.0

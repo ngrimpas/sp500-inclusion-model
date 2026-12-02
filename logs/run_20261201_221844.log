@@ -1,0 +1,143 @@
+S&P 500 Inclusion Model - scheduled run
+Started:   2026-12-01 22:18:44 Eastern Standard Time
+Finished:  2026-12-01 22:18:46 Eastern Standard Time  (2.6 s)
+Command:   .venv\Scripts\python.exe main.py
+Directory: <project folder>
+Exit code: 0   Tie-outs passed: 3 of 3   Status: SUCCESS
+==============================================================================
+OUTPUT
+==============================================================================
+==============================================================================
+S&P 500 INCLUSION MODEL: SpaceX, OpenAI, Anthropic
+==============================================================================
+
+DATA FEEDS
+----------------------------------------------------------------------
+  [LIVE       ] SpaceX market cap
+                source: Yahoo Finance via yfinance, ticker SPCX (Space Exploration Technologies Corp.)
+                time:   2026-12-01 22:18:46 Eastern Standard Time
+                note:   Share price $137.5
+  [LIVE       ] S&P 500 level
+                source: Yahoo Finance via yfinance, ticker ^GSPC
+                time:   2026-12-01 22:18:46 Eastern Standard Time
+                note:   Latest price for trading date 2026-12-01 (may be intraday if the market is open)
+  [LIVE       ] Event-study prices
+                source: Yahoo Finance via yfinance, TSLA and ^GSPC daily adjusted closes (auto_adjust=True)
+                time:   2026-12-01 22:18:46 Eastern Standard Time
+                note:   313 trading days, 2020-11-01 to 2022-01-31
+
+TIE-OUT CHECKS
+----------------------------------------------------------------------
+  TIE  Index units                          0.118968 vs target 0.119 +/- 0.001
+  TIE  Index dividend                       79.1019 vs target 79.12 +/- 0.1
+  TIE  Index level unchanged at inclusion   before 7554.29 = after 7554.29
+----------------------------------------------------------------------
+  All tie-out checks passed.
+
+==============================================================================
+FINANCIAL SUMMARY
+==============================================================================
+
+INPUTS
+----------------------------------------------------------------------
+  Base index level                                             7,554.29
+      source: [MANUAL] Assignment value, cited as Damodaran snapshot (source date 2026-06-15; not independently verified by this model)
+  Aggregate float-adjusted market cap                       $63,498.44B
+  2025 aggregate dividends                                     $664.90B
+      source: [MANUAL] Instructor-provided assignment value (source date not provided; not independently verified)
+  Assumed trailing P/E                                           24.00x
+  SpaceX valuation USED in model                             $1,867.40B
+      source: [LIVE] Yahoo Finance via yfinance, ticker SPCX (Space Exploration Technologies Corp.) @ 2026-12-01 22:18:46 Eastern Standard Time
+  SpaceX fallback (assignment, used if live fails)           $1,870.00B
+      source: [MANUAL] Instructor-provided assignment value (source date not provided; not independently verified)
+  OpenAI valuation                                             $852.00B
+  Anthropic valuation                                          $965.00B
+  Free float: SpaceX                                            100.00%
+  Free float: OpenAI                                            100.00%
+  Free float: Anthropic                                         100.00%
+  Net income: SpaceX                                             $0.00B
+  Net income: OpenAI                                           $-15.00B
+  Net income: Anthropic                                         $-8.00B
+  Number of companies removed                                      3.00
+  Market cap of each removed company                             $1.00B
+
+DISPLAY ONLY
+----------------------------------------------------------------------
+  Current S&P 500 level (not used in model)                    7,404.20
+      source: [LIVE] Yahoo Finance via yfinance, ticker ^GSPC @ 2026-12-01 22:18:46 Eastern Standard Time
+
+MECHANICS
+----------------------------------------------------------------------
+  Index units (before)                                         0.118968
+      source: [CALCULATED] Calculated: base level / aggregate cap
+  Index dividend                                                  79.10
+      source: [CALCULATED] Calculated: 2025 dividends x index units
+  Dividend yield                                                  1.05%
+      source: [CALCULATED] Calculated: index dividend / base level
+  Float-adjusted cap added: SpaceX                           $1,867.40B
+      source: [CALCULATED] Calculated: valuation x free float
+  Float-adjusted cap added: OpenAI                             $852.00B
+  Float-adjusted cap added: Anthropic                          $965.00B
+  Total capitalization added                                 $3,684.40B
+      source: [CALCULATED] Calculated: sum of float caps
+  Capitalization removed                                         $3.00B
+      source: [CALCULATED] Calculated: number removed x cap each
+  New aggregate market cap                                  $67,179.84B
+      source: [CALCULATED] Calculated: original + added - removed
+  New index units                                              0.112449
+      source: [CALCULATED] Calculated: base level / new aggregate cap
+  Index level before swap                                      7,554.29
+      source: [CALCULATED] Calculated: old units x old cap
+  Index level after swap                                       7,554.29
+      source: [CALCULATED] Calculated: new units x new cap
+  Index weight: SpaceX                                            2.78%
+      source: [CALCULATED] Calculated: float cap / new aggregate cap
+  Index weight: OpenAI                                            1.27%
+  Index weight: Anthropic                                         1.44%
+  Combined weight (3 companies)                                   5.48%
+      source: [CALCULATED] Calculated: sum of weights
+  Base earnings                                              $2,645.77B
+      source: [CALCULATED] Calculated: aggregate cap / assumed P/E
+  Net income added (3 companies)                               $-23.00B
+      source: [CALCULATED] Calculated: sum of net incomes
+  New earnings                                               $2,622.77B
+      source: [CALCULATED] Calculated: base earnings + net incomes
+  Original index P/E                                             24.00x
+      source: [CALCULATED] Calculated: aggregate cap / base earnings
+  New index P/E                                                  25.61x
+      source: [CALCULATED] Calculated: new aggregate cap / new earnings
+
+EVENT STUDY
+----------------------------------------------------------------------
+  TSLA cumulative return, Inclusion (2020-12-21)                 59.24%
+      source: [HISTORICAL] Calculated from Yahoo Finance via yfinance, TSLA and ^GSPC daily adjusted closes (auto_adjust=True) @ 2026-12-01 22:18:46 Eastern Standard Time
+  S&P 500 cumulative return, Inclusion (2020-12-21)               1.88%
+  Abnormal return, Inclusion (2020-12-21)                        57.37%
+  TSLA cumulative return, +1 month (2021-01-21)                 107.06%
+  S&P 500 cumulative return, +1 month (2021-01-21)                6.24%
+  Abnormal return, +1 month (2021-01-21)                        100.82%
+  TSLA cumulative return, +3 months (2021-03-22)                 64.18%
+  S&P 500 cumulative return, +3 months (2021-03-22)               8.65%
+  Abnormal return, +3 months (2021-03-22)                        55.53%
+  TSLA cumulative return, +6 months (2021-06-21)                 52.13%
+  S&P 500 cumulative return, +6 months (2021-06-21)              16.48%
+  Abnormal return, +6 months (2021-06-21)                        35.65%
+  TSLA cumulative return, +12 months (2021-12-21)               129.98%
+  S&P 500 cumulative return, +12 months (2021-12-21)             28.19%
+  Abnormal return, +12 months (2021-12-21)                      101.79%
+
+EVENT STUDY TABLE (returns measured from Nov 16, 2020 close)
+----------------------------------------------------------------------
+   Horizon     Target       Used     TSLA S&P 500 Abnormal
+ Inclusion 2020-12-21 2020-12-21  +59.24%  +1.88%  +57.37%
+  +1 month 2021-01-21 2021-01-21 +107.06%  +6.24% +100.82%
+ +3 months 2021-03-21 2021-03-22  +64.18%  +8.65%  +55.53%
+ +6 months 2021-06-21 2021-06-21  +52.13% +16.48%  +35.65%
++12 months 2021-12-21 2021-12-21 +129.98% +28.19% +101.79%
+  Non-trading target dates use the next trading day's close.
+
+  Chart saved: outputs\tesla_event_study.png
+  Table saved: outputs\event_study_table.csv
+
+Summary saved: summary.csv
+==============================================================================
