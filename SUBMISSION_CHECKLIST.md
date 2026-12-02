@@ -78,7 +78,7 @@ Screenshots are not required. These files, produced by real runs, serve as evide
 
 - ✅ Git for Windows 2.56.1 installed from the official release (via winget, installer SHA-256 verified, git.exe signature valid).
 - ✅ Local repository created in the project folder (branch `main`); `.gitignore` excludes `.venv/`, `cache/`, and `__pycache__/`.
-- ⬜ Repository-specific Git identity set with a GitHub **noreply** email (not a personal email).
-- ⬜ First commit created and checked: only project files, no credentials, private information, or virtual environment.
-- ⬜ GitHub repository URL provided and upload approved, then pushed.
+- ✅ Repository-specific Git identity set with a GitHub **noreply** email (not a personal email).
+- ✅ First commit created and checked: only project files, no credentials, private information, or virtual environment.
+- ✅ Upload approved for https://github.com/ngrimpas/sp500-inclusion-model (branch `main`).
 - ⬜ After pushing, open the repository page and confirm that `.venv/`, `cache/`, and `__pycache__/` are not there.
